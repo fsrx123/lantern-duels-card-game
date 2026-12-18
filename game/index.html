@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Duels — a card duel by lantern light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table-glow"></div>
+
+  <header id="keeper-bar" class="bar">
+    <div class="portrait keeper-portrait" id="keeper-portrait"></div>
+    <div class="bar-name">
+      <div class="duelist-name">THE KEEPER</div>
+      <div class="duelist-sub">she plays with an open hand</div>
+    </div>
+    <div id="keeper-stats" class="bar-stats"></div>
+    <div id="intent"></div>
+    <div class="bar-right">
+      <div id="round-label">Round 1</div>
+      <div id="keeper-deck" class="deck-count">Deck 30</div>
+    </div>
+  </header>
+
+  <section id="keeper-hand" class="hand hand-small" aria-label="The Keeper's hand"></section>
+
+  <section id="arena">
+    <div class="arena-side" id="resonance-note">
+      <strong>RESONANCE</strong>
+      <span>2nd card of a suit<br>in a turn: <b>+2</b></span>
+    </div>
+    <div id="arena-slot"></div>
+    <div class="arena-side" id="message-wrap">
+      <div id="message">Light your lanterns.</div>
+    </div>
+  </section>
+
+  <section id="player-hand" class="hand hand-big" aria-label="Your hand"></section>
+
+  <footer id="player-bar" class="bar">
+    <div class="portrait player-portrait" id="player-portrait"></div>
+    <div class="bar-name">
+      <div class="duelist-name">YOU</div>
+      <div class="duelist-sub" id="kindle-hint">Right-click a card to kindle it: +1 lantern</div>
+    </div>
+    <div id="player-stats" class="bar-stats"></div>
+    <div id="lantern-pips"></div>
+    <div class="bar-right">
+      <div id="player-deck" class="deck-count">Deck 30</div>
+      <button id="end-turn" type="button">End Turn &#9656;</button>
+    </div>
+  </footer>
+
+  <div id="title-screen" class="overlay">
+    <div class="title-lanterns" id="title-lanterns"></div>
+    <h1 class="game-title">LANTERN<br>DUELS</h1>
+    <p class="title-sub">A card duel by lantern light. Bring the Keeper's light to zero before yours goes out.</p>
+    <div class="title-suits" id="title-suits"></div>
+    <ul class="how-to">
+      <li><b>Spend lanterns</b> to play cards — click a card, or press 1–8.</li>
+      <li><b>Resonance:</b> the 2nd card of a suit in one turn hits for <b>+2</b>.</li>
+      <li><b>Kindle:</b> right-click any card to burn it for <b>+1 lantern</b>.</li>
+      <li><b>Read her:</b> the Keeper's hand is open and her biggest play is telegraphed. Counter it.</li>
+    </ul>
+    <button id="start-button" type="button">Light the Lanterns &#9656;</button>
+    <p class="title-keys">Keys: 1–8 play · Shift+1–8 kindle · Space end turn · R restart</p>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="title-lanterns" id="end-lanterns"></div>
+    <h1 class="game-title" id="end-title">VICTORY</h1>
+    <p class="title-sub" id="end-sub"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <button id="again-button" type="button">Duel Again &#9656;</button>
+    <p class="title-keys">Press R to restart</p>
+  </div>
+
+  <div id="fx"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
